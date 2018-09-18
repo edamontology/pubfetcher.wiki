@@ -3,7 +3,9 @@
 5 Programming reference
 #######################
 
-In addition to command line usage, documented in section `Command-line interface manual <cli.rst>`_, PubFetcher can be used as a library. This section is a short overview of the public interface of the source code that constitutes PubFetcher. Documentation in the code itself is currently sparse.
+In addition to command line usage, documented in section `clim`_, PubFetcher can be used as a library. This section is a short overview of the public interface of the source code that constitutes PubFetcher. Documentation in the code itself is currently sparse.
+
+.. _clim: cli.rst
 
 *****************************************************************************************************************************************************
 Package `pubfetcher.core.common <https://github.com/edamontology/pubfetcher/tree/master/core/src/main/java/org/edamontology/pubfetcher/core/common>`_
