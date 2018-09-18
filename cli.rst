@@ -31,6 +31,8 @@ General parameters
 
 Parameters affecting many other operations specified below. These parameters can be supplied to PubFetcher externally through programmatic means. When supplied on the command line (of PubFetcher-CLI), then two dashes ("--") have to be added in front of the parameter name in the two following tables.
 
+.. _fetching:
+
 Fetching
 ========
 
@@ -52,6 +54,8 @@ _`webpageMinLength`            ``50``     ``0``  Minimum length of a valid webpa
 _`webpageMinLengthJavascript`  ``200``    ``0``  If length of a whole web page content fetched without JavaScript is below the specified limit and no scraping rules are found for the corresponding URL, then refetching using JavaScript support will be attempted
 _`timeout`                     ``15000``  ``0``  Connect and read timeout of connections, in milliseconds
 =============================  =========  =====  ===========
+
+.. _fetching-private:
 
 Fetching private
 ================
