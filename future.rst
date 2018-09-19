@@ -9,8 +9,8 @@ Sometimes ideas are emerging. These are written down here for future reference. 
 Structure changes
 *****************
 
-* Make publication fulltext more structured (currently it is just one big string). For example, "Introduction", "Methods", etc could all be separate parts. Also, references could be added as a separate part (currently references are excluded alltogether). It should be investigated, how feasible this is. For PDFs it is not, probably.
-* Treat publication fields (like oa_ or journalTitle_) more akin to publication parts. Like, journalTitle_ could also be final or not, etc.
+* Make publication fulltext more structured (currently it is just one big string). For example, "Introduction", "Methods", etc could all be separate parts. Also, references could be added as a separate part (currently references are excluded altogether). It should be investigated, how feasible this is. For PDFs it is not, probably.
+* Treat publication fields (like `oa <output#oa>`_ or `journalTitle <output#journaltitle>`_) more akin to publication parts. Like, `journalTitle <output#journaltitle>`_ could also be `final <output#final>`_ or not, etc.
 * Additional metadata about publication could be supported. Most importantly - authors (with first name, last name, orcid, affiliation, email, etc).
 
 *************
@@ -18,13 +18,13 @@ Logic changes
 *************
 
 * Currently, a publication is considered final when its title, abstract and fulltext are final. Keywords are not required for this, as they are often missing. But this means that, if we for some reason fail to fetch author-assigned keywords, or those keywords are added to the publication at some later date, then we will not try to fetch these keywords at some later date if the publication is already final. Note that, adding keywords to the finality requirement is probably still not a good idea.
-* Currently, content found in meta tags of article web pages can be extracted by the Meta class (as described in Meta_). However, all content extracted this way will have a non-final publication part type (see `Publication types`_). As these tags are simply part of the HTML source, then for some of these tags (where we are certain of the quality of its content for the given site) the possibility to use explicit scraping rules (e.g. using a ScrapeSiteKey called "keywords_meta") in journals.yaml could be added. This way, content extracted from these tags (using a scraping rule) can have the final publication part type of "doi".
+* Currently, content found in meta tags of article web pages can be extracted by the Meta class (as described in Meta_). However, all content extracted this way will have a non-final publication part type (see `Publication types <fetcher#publication-types>`_). As these tags are simply part of the HTML source, then for some of these tags (where we are certain of the quality of its content for the given site) the possibility to use explicit scraping rules (e.g. using a ScrapeSiteKey called "keywords_meta") in journals.yaml could be added. This way, content extracted from these tags (using a scraping rule) can have the final publication part type of "doi".
 
 *************
 Extra sources
 *************
 
-* The ouput of the Europe PMC search API has <fullTextUrlList> and PubMed has the LinkOut service with links to resources with full text availabe. But it should be determined if these provide extra value, i.e. find links not found with current resources.
+* The ouput of the Europe PMC search API has <fullTextUrlList> and PubMed has the LinkOut service with links to resources with full text available. But it should be determined if these provide extra value, i.e. find links not found with current resources.
 * `DOI Content Negotiation <https://citation.crosscite.org/docs.html>`_ could be used as extra source of metadata. But again, it should be determined if this would provide extra value.
 * Same for `Open Access Button <https://openaccessbutton.org/>`_.
 
@@ -33,8 +33,8 @@ Extra extraction
 ****************
 
 * Some article web pages state if the article is Open Source somewhere in the HTML (e.g., https://gsejournal.biomedcentral.com/articles/10.1186/1297-9686-44-9). So the ScrapeSiteKey "oa" could be added to extract this information using rules in journals.yaml.
-* The publication field pubDate_ is currently extracted from the `Europe PMC`_ and `PubMed XML`_ resources. But it could also potentially be found at `Europe PMC fulltext`_ and `PubMed Central`_ (documentation at https://www.ncbi.nlm.nih.gov/pmc/pmcdoc/tagging-guidelines/article/tags.html#el-pubdate).
-* Meta tags are currently not used to fill publication fields. E.g., the meta tag "citation_journal_title" could be used for journalTitle_.
+* The publication field `pubDate <output#pubdate>`_ is currently extracted from the `Europe PMC <fetcher#europe-pmc>`_ and `PubMed XML <fetcher#pubmed-xml>`_ resources. But it could also potentially be found at `Europe PMC fulltext <fetcher#europe-pmc-fulltext>`_ and `PubMed Central <fetcher#pubmed-central>`_ (documentation at https://www.ncbi.nlm.nih.gov/pmc/pmcdoc/tagging-guidelines/article/tags.html#el-pubdate).
+* Meta tags are currently not used to fill publication fields. E.g., the ``<meta>`` tag "citation_journal_title" could be used for `journalTitle <output#journaltitle>`_.
 
 ********
 Database
@@ -51,7 +51,7 @@ Scraping
 * The current quick and dirty and uniform approach for article web page scraping could be replaced with APIs for some publishers that provide one (there's a sample list at https://libraries.mit.edu/scholarly/publishing/apis-for-scholarly-resources/).
 * Reuse of scraping rules from the `Zotero <https://www.zotero.org/>`_ reference management software could be attempted, either by using the JavaScript `translators <https://github.com/zotero/translators/>`_ directly or through the `translation server <https://github.com/zotero/translation-server>`_.
 * Currently the CSS-like jsoup selector is used for extraction. But it has its limitations and sometimes the use of XPath could be better, for example when selecting parents is required.
-* There is an extension to XPath called `OXPath <http://www.oxpath.org/>`_ which highlights another proble: more web pages might start to require some JavaScript interactions before any content can be obtained.
+* There is an extension to XPath called `OXPath <http://www.oxpath.org/>`_ which highlights another problem: more web pages might start to require some JavaScript interactions before any content can be obtained.
 * The entire original web page should also be saved when scraping. Then, the web page would not need re-fetching if some scraping rules are changed or the actual source web page examined at some later date when debugging.
 * The robots.txt should be respected.
 

@@ -11,9 +11,9 @@ The database file that is used by PubFetcher to save publications, webpages and 
 
 For the webpages and docs stores, a key is simply the string representing the start URL, i.e. the URL given to PubFetcher for fetching content for. The resolved final URL might be different than the start URL (for example a redirection from HTTP to HTTPS might happen), meaning there might be webpages and docs with equal final URLs (that had different start URLs) stored in the database. Also to note, that webpages and docs have the same structure, they just provide two entirely separate stores for saving general web pages and documentation web pages respectively.
 
-Publications can be identified by 3 separate IDs: a PMID, a PMCID or a DOI. Therefore, the following is done. A key -- which can be called a primary ID of a publication -- in the publications store is either a PMID, a PMCID or a DOI, depending which of them was non-empty when the publication was first saved to the database. If more than one of them were available, then PMID is preferred over PMCID and PMCID preferred over DOI. Then, there is the extra store called publicationsMap, where a key is an ID (PMID/PMCID/DOI) of a publication and the corresponding value is the primary ID (PMID/PMCID/DOI) of that publication. So, for example, if a publication is to be loaded from the database, first publicationsMap is consulted to find the primary ID and then the found primary ID used to find the publication from the publications store. All mappings in publicationsMap of a database file can be dumped to stdout with --db-publications-map. There is also the store publicationsMapReverse, which has mappings reverse to publicationsMap, that is from primary ID to the triplet PMID, PMCID, DOI. In addition, it stores the URLs where these PMID, PMCID and DOI were found. This reverse mapping can be useful, for example, for quickly listing all publication IDs (as the triplet PMID, PMCID, DOI) found in a database file. All mappings in publicationsMap of a database file can be dumped to stdout with --db-publications-map-reverse. The stores publicationsMapReverse and publicationsMap and the publications store are all kept coherent and in sync with each other. Also to note, that all stored DOIs are normalised, i.e. any valid prefix is removed (e.g. "https://doi.org/", "doi:") and letters from the 7-bit ASCII set are converted to uppercase.
+Publications can be identified by 3 separate IDs: a PMID, a PMCID or a DOI. Therefore, the following is done. A key -- which can be called a primary ID of a publication -- in the publications store is either a PMID, a PMCID or a DOI, depending which of them was non-empty when the publication was first saved to the database. If more than one of them were available, then PMID is preferred over PMCID and PMCID preferred over DOI. Then, there is the extra store called publicationsMap, where a key is an ID (PMID/PMCID/DOI) of a publication and the corresponding value is the primary ID (PMID/PMCID/DOI) of that publication. So, for example, if a publication is to be loaded from the database, first publicationsMap is consulted to find the primary ID and then the found primary ID used to find the publication from the publications store. All mappings in publicationsMap of a database file can be dumped to stdout with ``--db-publications-map``. There is also the store publicationsMapReverse, which has mappings reverse to publicationsMap, that is from primary ID to the triplet PMID, PMCID, DOI. In addition, it stores the URLs where these PMID, PMCID and DOI were found. This reverse mapping can be useful, for example, for quickly listing all publication IDs (as the triplet PMID, PMCID, DOI) found in a database file. All mappings in publicationsMap of a database file can be dumped to stdout with ``--db-publications-map-reverse``. The stores publicationsMapReverse and publicationsMap and the publications store are all kept coherent and in sync with each other. Also to note, that all stored DOIs are normalised, i.e. any valid prefix is removed (e.g. "https://doi.org/", "doi:") and letters from the 7-bit ASCII set are converted to uppercase.
 
-The structure of the values of publications, webpages and docs stores, i.e. the actual content stored in the database, is best described by then next section `JSON output`_, as the entire content of the database can be exported to an equivalently structured JSON file. To note, the fields empty, usable, final, totallyFinal and broken present in the JSON output are not stored in the database, but these values are inferred from the value of actual fields and from some `Fetching parameters`_. Additionally, the fields version and argv are only specific to JSON.
+The structure of the values of publications, webpages and docs stores, i.e. the actual content stored in the database, is best described by then next section `JSON output`_, as the entire content of the database can be exported to an equivalently structured JSON file. To note, the fields empty, usable, final, totallyFinal and broken present in the JSON output are not stored in the database, but these values are inferred from the value of actual fields and from some `Fetching <cli#fetching>`_ parameters. Additionally, the fields version and argv are only specific to JSON.
 
 With a new release of PubFetcher, the structure of the database content might change (in classes of org.edammap.pubfetcher.core.db). Currently, no database migration is supported, which means that content of existing database files will be become unreadable in such case. If that content is still required, it would need to be refetched to a new database file (created with the new version of PubFetcher).
 
@@ -21,7 +21,7 @@ With a new release of PubFetcher, the structure of the database content might ch
 JSON output
 ***********
 
-Output of PubFetcher will be in JSON format if the option "--format json" is specified. If the option "--plain" is additionally specified, then fields about metadata will be omitted from the output. JSON support is implemented using libraries from the `Jackson project <https://github.com/FasterXML/jackson>`_.
+Output of PubFetcher will be in JSON format if the option ``--format json`` is specified. If the option ``--plain`` is additionally specified, then fields about metadata will be omitted from the output. JSON support is implemented using libraries from the `Jackson project <https://github.com/FasterXML/jackson>`_.
 
 Common
 ======
@@ -43,7 +43,7 @@ argv
 IDs
 ===
 
-JSON output of IDs/URLs, output using -out-ids, -txt-ids-pub, -txt-ids-web or -txt-ids-doc.
+JSON output of IDs/URLs, output using ``-out-ids``, ``-txt-ids-pub``, ``-txt-ids-web`` or ``-txt-ids-doc``.
 
 IDs of publications
 -------------------
@@ -64,7 +64,7 @@ publicationIds
   doiUrl
     Provenance URL of the DOI
 
-If "--plain" is specified, then the provenance URLs are not output.
+If ``--plain`` is specified, then the provenance URLs are not output.
 
 URLs of webpages
 ----------------
@@ -77,8 +77,8 @@ URLs of docs
 docUrls
   Array of doc URLs
 
-Content
-=======
+Contents
+========
 
 JSON output of entire content of publications, webpages and docs, output using -out, -txt-pub, -txt-web and -txt-doc.
 
@@ -93,14 +93,14 @@ _`publications`
   _`fetchTimeHuman`
     Time of initial fetch or last retryCounter_ reset as ISO 8601 combined date and time
   _`retryCounter`
-    A refetch can occur if the value of retryCounter_ is less than retryLimit_; or if any of the cooldown times (in Fetching_ parameters) of a currently true condition have passed since fetchTime_, in which case retryCounter_ is also reset
+    A refetch can occur if the value of retryCounter_ is less than `retryLimit <cli#retrylimit>`_; or if any of the cooldown times (in `Fetching <cli#fetching>`_ parameters) of a currently true condition have passed since fetchTime_, in which case retryCounter_ is also reset
   _`fetchException`
     ``true`` if there was a fetching exception during the last fetch; ``false`` otherwise
-  oa
+  _`oa`
     ``true`` if article is Open Access; ``false`` otherwise
-  journalTitle
+  _`journalTitle`
     Title of journal the article was published in
-  pubDate
+  _`pubDate`
     Publication date of article as UNIX time (in milliseconds); negative, if unknown
   pubDateHuman
     Publication date of article as ISO 8601 date; before 1970-01-01, if unknown
@@ -110,7 +110,7 @@ _`publications`
     Time when citationsCount_ was last updated as UNIX time (in milliseconds); negative, if citationsCount_ has not yet been updated
   citationsTimestampHuman
     Time when citationsCount_ was last updated as ISO 8601 combined date and time; before 1970-01-01T00:00:00.000Z, if citationsCount_ has not yet been updated
-  correspAuthor
+  _`correspAuthor`
     Array of objects representing corresponding authors of the article
 
     name
@@ -120,7 +120,7 @@ _`publications`
     email
       E-mail of the corresponding author
     phone
-      Telephone number of the correponding author
+      Telephone number of the corresponding author
     uri
       Web page of the corresponding author
   _`visitedSites`
@@ -149,11 +149,11 @@ _`publications`
 
     _`content`
       Content of publication part (in this case, publication PMID as string)
-    type
+    _`type`
       Name of the type of the publication part content source
-    url
+    _`url`
       URL of publication part content source
-    timestamp
+    _`timestamp`
       Time when publication part content was set as UNIX time (in milliseconds)
     timestampHuman
       Time when publication part content was set as ISO 8601 combined date and time
@@ -162,21 +162,21 @@ _`publications`
     _`empty`
       ``true``, if content is empty (size is 0); ``false`` otherwise
     _`usable`
-      ``true``, if publication part content is long enough (threshold can be influenced be Fetching_ parameters), in other words, publication part content can be used as input for other applications; ``false`` otherwise
+      ``true``, if publication part content is long enough (threshold can be influenced be `Fetching <cli#fetching>`_ parameters), in other words, publication part content can be used as input for other applications; ``false`` otherwise
     _`final`
       ``true``, if publication part content is from reliable source and is long enough, in other words, there is no need to try fetching of publication content from another source; ``false`` otherwise
-  pmcid
+  _`pmcid`
     Publication part representing publication PMCID. Structure same as in pmid_.
-  doi
+  _`doi`
     Publication part representing publication DOI. Structure same as in pmid_.
-  title
+  _`title`
     Publication part representing publication title. Structure same as in pmid_.
-  keywords
+  _`keywords`
     Publication part representing publication keywords. Structure same as in pmid_, except content_ is replaced with "list" and size_ is number of elements in "list".
 
     list
       Array of string representing publication keywords
-  mesh
+  _`mesh`
     Publication part representing publication MeSH terms. Structure same as in pmid_, except content_ is replaced with "list" and size_ is number of elements in "list".
 
     list
@@ -204,16 +204,16 @@ _`publications`
         Database name (e.g., ``"efo"``, ``"GO"``)
       dbIds
         Array of strings representing term IDs in database
-  go
+  _`go`
     Publication part representing publication GO terms. Structure same as in efo_.
-  abstract
+  _`abstract`
     Publication part representing publication abstract. Structure same as in pmid_.
-  fulltext
+  _`fulltext`
     Publication part representing publication fulltext. Structure same as in pmid_.
 
-If "--plain" is specified, then metadata is omitted from the output (everything from fetchTime to totallyFinal) and the value corresponding to publication part keys (pmid to fulltext) will be the value of content_ (for pmid, pmcid, doi, title, abstract, fulltext) or "list" (for keywords, mesh, efo, go) as specified above.
+If ``--plain`` is specified, then metadata is omitted from the output (everything from fetchTime to totallyFinal) and the value corresponding to publication part keys (pmid to fulltext) will be the value of content_ (for pmid, pmcid, doi, title, abstract, fulltext) or "list" (for keywords, mesh, efo, go) as specified above.
 
-If "--out-part" is specified, then everything from fetchTime to totallyFinal will be omitted from the output and only parts specified by --out-part will be output (with structure as specified above). If "--plain" is specified along with "--out-part", then output parts will only have as value the value of content_ (for pmid, pmcid, doi, title, abstract, fulltext) or "list" (for keywords, mesh, efo, go).
+If ``--out-part`` is specified, then everything from fetchTime to totallyFinal will be omitted from the output and only parts specified by ``--out-part`` will be output (with structure as specified above). If ``--plain`` is specified along with ``--out-part``, then output parts will only have as value the value of content_ (for pmid, pmcid, doi, title, abstract, fulltext) or "list" (for keywords, mesh, efo, go).
 
 Content of webpages
 -------------------
@@ -229,9 +229,9 @@ _`webpages`
     Same as retryCounter_ of publications
   fetchException
     Same as fetchException_ of publications
-  startUrl
+  _`startUrl`
     URL given as webpage identifier, same as listed by webpageUrls_
-  finalUrl
+  _`finalUrl`
     Final URL after potential redirections
   contentType
     HTTP Content-Type header
@@ -241,9 +241,9 @@ _`webpages`
     Time when current webpage content was last set as UNIX time (in milliseconds)
   contentTimeHuman
     Time when current webpage content was last set as ISO 8601 combined date and time
-  license
+  _`license`
     Software license of the tool the webpage is about (empty if not found or missing corresponding scraping rule)
-  language
+  _`language`
     Programming language of the tool the webpage is about (empty if not found or missing corresponding scraping rule)
   titleLength
     Number of characters in webpage title
@@ -256,13 +256,13 @@ _`webpages`
   usable
     ``true``, if webpage can be used as input for other applications (it is not broken, not empty and is final); ``false`` otherwise
   final
-    ``true``, if webpage content is long enough (at least webpageMinLength_ characters); ``false`` otherwise
+    ``true``, if webpage content is long enough (at least `webpageMinLength <cli#webpageminlength>`_ characters); ``false`` otherwise
   broken
     ``true``, if webpage with given URL could not be fetched; ``false`` otherwise
   content
     The webpage content (as extracted by corresponding scraping rule; or all text parsed from the HTML if scraping rules not found)
 
-If "--plain" is specified, then only startUrl, title and content will be present.
+If ``--plain`` is specified, then only startUrl, title and content will be present.
 
 Content of docs
 ---------------
@@ -276,31 +276,32 @@ _`docs`
 HTML and plain text output
 **************************
 
-Output will be in HTML format, if "--format html" is specified, and in plain text, if "--format text" is specified or "--format" is omitted (as "text" is the default).
+Output will be in HTML format, if ``--format html`` is specified, and in plain text, if ``--format text`` is specified or ``--format`` is omitted (as ``text`` is the default).
 
 The HTML ouput is meant to be formatted and viewed in a web browser. Links to external resources (such as the different URL fields) are clickable in the browser.
 
 The plain text output is formatted for viewing in the console or in a text editor.
 
-Both the HTML output and the plain text output will contain the same information as the JSON output specified above and will behave analoguously in respect to the "--plain" and "--out-part" parameters. There are however a few fields that are missing in HTML and plain text compared to JSON: empty, usable, final, totallyFinal, broken (these values are inferred from the value of other fields and from some `Fetching`_ parameters) and the JSON specific version and argv.
+Both the HTML output and the plain text output will contain the same information as the JSON output specified above and will behave analogously in respect to the ``--plain`` and ``--out-part`` parameters. There are however a few fields that are missing in HTML and plain text compared to JSON: empty, usable, final, totallyFinal, broken (these values are inferred from the value of other fields and from some `Fetching <cli#fetching>`_ parameters) and the JSON specific version and argv.
 
 ********
 Log file
 ********
 
-PubFetcher-CLI will log to stderr using the `Apache Log4j 2 <https://logging.apache.org/log4j/2.x/>`_ library. With the --log_ parameter a text file where the same log will be output can be specified.
+PubFetcher-CLI will log to stderr using the `Apache Log4j 2 <https://logging.apache.org/log4j/2.x/>`_ library. With the ``--log`` parameter (described in `Logging <cli#logging>`_) a text file where the same log will be output can be specified.
 
 Each log line will consist of the following: the data and time, log level, log message, the name of the logger that published the logging event and the name of the thread that generated the logging event. The date and time will be the local time in the format "2018-08-24 11:37:20,187". Log level can be DEBUG, INFO, WARN and ERROR. DEBUG level messages are only output to the log file (and not to the console), currently the only DEBUG level message is the first output message listing all parameters the program was run with. Any line breaks in the log message will be escaped, so that each log message can fit on exactly one line. The name of the logger is just the fully qualified Java class (with the prefix "org.edamontology" removed) the logging event is called from (prepended with "@" in the log file), e.g. "@pubfetcher.cli.Cli". The name of the thread will be "main" if the logging event was generated by the main thread, any subsequent thread will be named "Thread-2", "Thread-3", etc. In the log file the thread name will be in square brackets, e.g. "[Thread-2]". Some Java exceptions can also be logged, these will be output with the stack trace on subsequent lines after the logged exception message.
 
 Analysing logs
 ==============
 
-Log level ERROR is set to erraneous conditions which mostly occur on the side of the PubFetcher user (like problems in provided input), so searching for "ERROR" in log files can potentially help in finding problems that can be fixed by the user. Some problems might be caused by issues in the used resources, like Europe PMC and PubMed, and some reported problems are not problems at all, like failing to find some publication part which is actually supposed to be missing, but these messages will usually have log level WARN.
+Log level ERROR is set to erroneous conditions which mostly occur on the side of the PubFetcher user (like problems in provided input), so searching for "ERROR" in log files can potentially help in finding problems that can be fixed by the user. Some problems might be caused by issues in the used resources, like Europe PMC and PubMed, and some reported problems are not problems at all, like failing to find some publication part which is actually supposed to be missing, but these messages will usually have log level WARN.
 
 Some examples of issues found by analysing logs:
-  * https://github.com/bio-tools/biotoolsregistry/issues/281
-  * https://github.com/bio-tools/biotoolsRegistry/issues/331
-  * https://github.com/bio-tools/biotoolsRegistry/issues/332
+
+* https://github.com/bio-tools/biotoolsRegistry/issues/281
+* https://github.com/bio-tools/biotoolsRegistry/issues/331
+* https://github.com/bio-tools/biotoolsRegistry/issues/332
 
 If multiple threads are writing to a log file, then the messages of different threads will be interwoven. To get the sequence of messages of only one thread, `grep` could be used:
 
@@ -308,4 +309,4 @@ If multiple threads are writing to a log file, then the messages of different th
 
   $ grep Thread-2 database.log
 
-In addition to analysing logs, the output of -part-table_ could be checked for possible problems. For example, "title" being "na" is a good indicator of an invalid ID. To list all such publication the filter "-part-type na -part-type-part title" could be used. Other things of interest might be for example parts which are from other sources than the main ones (the europepmc, pubmed, pmc types and doi) or parts missing in Europe PMC, but present in PubMed or PMC.
+In addition to analysing logs, the output of ``-part-table`` (described in `Output <cli#output>`_) could be checked for possible problems. For example, "title" being "na" is a good indicator of an invalid ID. To list all such publication the filter ``-part-type na -part-type-part title`` could be used. Other things of interest might be for example parts which are from other sources than the main ones (the europepmc, pubmed, pmc types and doi) or parts missing in Europe PMC, but present in PubMed or PMC.

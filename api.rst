@@ -9,7 +9,7 @@ In addition to command line usage, documented in the section `Command-line inter
 Package `pubfetcher.core.common <../tree/master/core/src/main/java/org/edamontology/pubfetcher/core/common>`_
 *************************************************************************************************************
 
-`BasicArgs <../blob/master/core/src/main/java/org/edamontology/pubfetcher/core/common/BasicArgs.java>`_ is the abstract class used as base class for FetcherArgs and FetcherPrivateArgs and other command line argument classes in "org.edamontology" packages that use `JCommander <http://jcommander.org/>`_ for command line argument parsing and `Log4J2 <https://logging.apache.org/log4j/2.x/>`_ for logging. It provides the -h/--help and -l/--log keys and functionality.
+`BasicArgs <../blob/master/core/src/main/java/org/edamontology/pubfetcher/core/common/BasicArgs.java>`_ is the abstract class used as base class for FetcherArgs and FetcherPrivateArgs and other command line argument classes in "org.edamontology" packages that use `JCommander <http://jcommander.org/>`_ for command line argument parsing and `Log4J2 <https://logging.apache.org/log4j/2.x/>`_ for logging. It provides the ``-h``/``--help`` and ``-l``/``--log`` keys and functionality.
 
 `FetcherArgs <../blob/master/core/src/main/java/org/edamontology/pubfetcher/core/common/FetcherArgs.java>`_ and `FetcherPrivateArgs <../blob/master/core/src/main/java/org/edamontology/pubfetcher/core/common/FetcherPrivateArgs.java>`_ are classes encapsulating the parameters described in `Fetching <cli#fetching>`_ and `Fetching private <cli#fetching-private>`_.
 
@@ -27,7 +27,7 @@ The `Database class <../blob/master/core/src/main/java/org/edamontology/pubfetch
 
 `DatabaseEntry <../blob/master/core/src/main/java/org/edamontology/pubfetcher/core/db/DatabaseEntry.java>`_ is the base class for Publication and Webpage. It contains the methods canFetch and updateCounters whose logic is explained in `Can fetch <fetcher#can-fetch>`_.
 
-`Publication <../blob/master/core/src/main/java/org/edamontology/pubfetcher/core/db/publication/Publication.java>`_, `Webpage <../blob/master/core/src/main/java/org/edamontology/pubfetcher/core/db/webpage/Webpage.java>`_ and most other classes in the pubfetcher.core.db packages are the entities stored in the database. These classes contain methods to get and set the value of their fields and methods to output content fields in plain text, HTML or JSON, with or withour metadata fields. Their structure is explained in `Content <output#content>`_.
+`Publication <../blob/master/core/src/main/java/org/edamontology/pubfetcher/core/db/publication/Publication.java>`_, `Webpage <../blob/master/core/src/main/java/org/edamontology/pubfetcher/core/db/webpage/Webpage.java>`_ and most other classes in the pubfetcher.core.db packages are the entities stored in the database. These classes contain methods to get and set the value of their fields and methods to output content fields in plain text, HTML or JSON, with or without metadata fields. Their structure is explained in `Content <output#content>`_.
 
 The `PublicationIds class <../blob/master/core/src/main/java/org/edamontology/pubfetcher/core/db/publication/PublicationIds.java>`_ encapsulates publication IDs that can be stored in the database. Its structure is explained in `IDs of publications <output#ids-of-publications>`_.
 
