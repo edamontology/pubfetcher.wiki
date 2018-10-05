@@ -9,22 +9,22 @@ Sometimes ideas are emerging. These are written down here for future reference. 
 Structure changes
 *****************
 
-* Make publication fulltext more structured (currently it is just one big string). For example, "Introduction", "Methods", etc could all be separate parts. Also, references could be added as a separate part (currently references are excluded altogether). It should be investigated, how feasible this is. For PDFs it is not, probably.
-* Treat publication fields (like `oa <output#oa>`_ or `journalTitle <output#journaltitle>`_) more akin to publication parts. Like, `journalTitle <output#journaltitle>`_ could also be `final <output#final>`_ or not, etc.
-* Additional metadata about publication could be supported. Most importantly - authors (with first name, last name, orcid, affiliation, email, etc).
+* Make publication `fulltext <fetcher#fulltext>`_ more structured (currently it is just one big string). For example, "Introduction", "Methods", etc could all be separate parts. Also, references could be added as a separate part (currently references are excluded altogether). It should be investigated, how feasible this is. For PDFs it is not, probably.
+* Treat publication fields (like `oa <output#oa>`_ or `journalTitle <output#journaltitle>`_) more akin to `publication parts <fetcher#publication-parts>`_. Like, `journalTitle <output#journaltitle>`_ could also be `final <output#final>`_ or not, etc.
+* Additional metadata about a publication could be supported. Most importantly - authors (with first name, last name, orcid, affiliation, email, etc).
 
 *************
 Logic changes
 *************
 
 * Currently, a publication is considered final when its title, abstract and fulltext are final. Keywords are not required for this, as they are often missing. But this means that, if we for some reason fail to fetch author-assigned keywords, or those keywords are added to the publication at some later date, then we will not try to fetch these keywords at some later date if the publication is already final. Note that, adding keywords to the finality requirement is probably still not a good idea.
-* Currently, content found in meta tags of article web pages can be extracted by the Meta class (as described in Meta_). However, all content extracted this way will have a non-final publication part type (see `Publication types <fetcher#publication-types>`_). As these tags are simply part of the HTML source, then for some of these tags (where we are certain of the quality of its content for the given site) the possibility to use explicit scraping rules (e.g. using a ScrapeSiteKey called "keywords_meta") in journals.yaml could be added. This way, content extracted from these tags (using a scraping rule) can have the final publication part type of "doi".
+* Currently, content found in meta tags of article web pages can be extracted by the Meta class (as described in `Meta <fetcher#meta>`_). However, all content extracted this way will have a non-final publication part type (see `Publication types <fetcher#publication-types>`_). As these tags are simply part of the HTML source, then for some of these tags (where we are certain of the quality of its content for the given site) the possibility to use explicit scraping rules (e.g. using a ScrapeSiteKey called "keywords_meta") in journals.yaml could be added. This way, content extracted from these tags (using a scraping rule) can have the final publication part type of "doi".
 
 *************
 Extra sources
 *************
 
-* The ouput of the Europe PMC search API has <fullTextUrlList> and PubMed has the LinkOut service with links to resources with full text available. But it should be determined if these provide extra value, i.e. find links not found with current resources.
+* The ouput of the Europe PMC search API has ``<fullTextUrlList>`` and PubMed has the LinkOut service with links to resources with full text available. But it should be determined if these provide extra value, i.e. find links not found with current resources.
 * `DOI Content Negotiation <https://citation.crosscite.org/docs.html>`_ could be used as extra source of metadata. But again, it should be determined if this would provide extra value.
 * Same for `Open Access Button <https://openaccessbutton.org/>`_.
 
@@ -69,7 +69,7 @@ Meta
 
 * Currently, only scraping rules are tested. But proper unit testing (with JUnit for example) should also be implemented.
 * Do comment more in code.
-* Also, the whole API should be documented with Javadoc (currently only `PubFetcher <https://github.com/edamontology/pubfetcher/blob/master/core/src/main/java/org/edamontology/pubfetcher/core/common/PubFetcher.java>`_ is covered).
+* Also, the whole API should be documented with Javadoc (currently only `PubFetcher <../blob/master/core/src/main/java/org/edamontology/pubfetcher/core/common/PubFetcher.java>`_ is covered).
 * Make code more robust and secure.
 * Do proper packaging of the code, maybe as a release ZIP, maybe including scripts for running the program. Also, take notice of the license requirements of used libraries.
 * Deploy the PubFetcher library to a remote repository.
