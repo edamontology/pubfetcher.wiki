@@ -36,6 +36,8 @@ Journals YAML
 
 Scraping rules for journal web pages (resolved from `DOI resource <fetcher#doi-resource>`_ or in `Links <fetcher#links>`_), used for filling corresponding `publications <output#publications>`_. To see an example of a journals YAML, the built-in rules file `journals.yaml <../blob/master/core/src/main/resources/scrape/journals.yaml>`_ can be consulted.
 
+One way to find journal web pages that are worth writing rules for is to use the `top hosts <cli#top-hosts>`_ functionality of the CLI on an existing collection of publications.
+
 A journals YAML configuration file must have three sections (separated by ``---``): regex_, site_ and javascript_.
 
 regex

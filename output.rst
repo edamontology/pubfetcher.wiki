@@ -65,11 +65,17 @@ publicationIds
     .. _id-doi:
   doi
     The `Digital Object Identifier <https://www.doi.org/>`_ of the publication
-  _`pmidUrl`
+
+    .. _pmidUrl:
+  pmidUrl
     Provenance URL of the PMID
-  _`pmcidUrl`
+
+    .. _pmcidUrl:
+  pmcidUrl
     Provenance URL of the PMCID
-  _`doiUrl`
+
+    .. _doiUrl:
+  doiUrl
     Provenance URL of the DOI
 
 If ``--plain`` is specified, then the provenance URLs are not output.
@@ -79,7 +85,9 @@ URLs of webpages
 
 Webpages_ are identified by a URL.
 
-_`webpageUrls`
+  .. _webpageUrls:
+
+webpageUrls
   Array of webpage URLs
 
 URLs of docs
@@ -100,32 +108,56 @@ Content of publications
 
 A publication represents one publication (most often a research paper) and contains its ID (`a PMID <#id-pmid>`_, `a PMCID <#id-pmcid>`_ and/or `a DOI <#id-doi>`_), content (title, abstract, full text), keywords (user-assigned, MeSH and mined EFO and GO terms) and various metadata (Open Access flag, journal title, publication date, etc).
 
-_`publications`
+    .. _publications:
+
+publications
   Array of publications
 
-  _`fetchTime`
+    .. _fetchTime:
+
+  fetchTime
     Time of initial fetch or last retryCounter_ reset as `UNIX time <https://en.wikipedia.org/wiki/Unix_time>`_ (in milliseconds)
-  _`fetchTimeHuman`
+
+    .. _fetchTimeHuman:
+  fetchTimeHuman
     Time of initial fetch or last retryCounter_ reset as `ISO 8601 <https://en.wikipedia.org/wiki/ISO_8601>`_ combined date and time
-  _`retryCounter`
+
+    .. _retryCounter:
+  retryCounter
     A refetch can occur if the value of retryCounter_ is less than `retryLimit <cli#retrylimit>`_; or if any of the cooldown times (in `Fetching <cli#fetching>`_ parameters) of a currently ``true`` condition have passed since fetchTime_, in which case retryCounter_ is also reset
-  _`fetchException`
+
+    .. _fetchException:
+  fetchException
     ``true`` if there was a fetching exception during the last fetch; ``false`` otherwise
-  _`oa`
+
+    .. _oa:
+  oa
     ``true`` if the article is Open Access; ``false`` otherwise
-  _`journalTitle`
+
+    .. _journalTitle:
+  journalTitle
     Title of the journal the article was published in
-  _`pubDate`
+
+    .. _pubDate:
+  pubDate
     Publication date of the article as `UNIX time <https://en.wikipedia.org/wiki/Unix_time>`_ (in milliseconds); negative, if unknown
+
+    .. _pubDateHuman:
   pubDateHuman
     Publication date of the article as `ISO 8601 <https://en.wikipedia.org/wiki/ISO_8601>`_ date; before ``1970-01-01``, if unknown
-  _`citationsCount`
+
+    .. _citationsCount:
+  citationsCount
     Number of times the article has been cited (according to `Europe PMC <fetcher#europe-pmc>`_); negative, if unknown
-  _`citationsTimestamp`
+
+    .. _citationsTimestamp:
+  citationsTimestamp
     Time when citationsCount_ was last updated as `UNIX time <https://en.wikipedia.org/wiki/Unix_time>`_ (in milliseconds); negative, if citationsCount_ has not yet been updated
   citationsTimestampHuman
     Time when citationsCount_ was last updated as `ISO 8601 <https://en.wikipedia.org/wiki/ISO_8601>`_ combined date and time; before ``1970-01-01T00:00:00.000Z``, if citationsCount_ has not yet been updated
-  _`correspAuthor`
+
+    .. _correspAuthor:
+  correspAuthor
     Array of objects representing corresponding authors of the article
 
     name
@@ -138,7 +170,9 @@ _`publications`
       Telephone number of the corresponding author
     uri
       Web page of the corresponding author
-  _`visitedSites`
+
+    .. _visitedSites:
+  visitedSites
     Array of objects representing sites visited for getting content (outside of standard Europe PMC, PubMed and oaDOI `resources <fetcher#resources>`_ and also excluding PDFs)
 
     url
@@ -163,41 +197,71 @@ _`publications`
     .. _publication-final:
   final
     ``true``, if title_, abstract_ and fulltext_ are final_; ``false`` otherwise
-  _`totallyFinal`
+
+    .. _totallyFinal:
+  totallyFinal
     ``true``, if all `publication part <fetcher#publication-parts>`_\ s are final_; ``false`` otherwise
-  _`pmid`
+
+    .. _pmid:
+  pmid
     A `publication part <fetcher#publication-parts>`_ (like the following pmcid_, doi_, title_, etc), in this case representing the publication PMID
 
-    _`content`
+      .. _content:
+
+    content
       Content of the publication part (in this case, the publication PMID as a string)
-    _`type`
+
+      .. _type:
+    type
       `The type <fetcher#publication-types>`_ of the publication part content source
-    _`url`
+
+      .. _url:
+    url
       URL of the publication part content source
-    _`timestamp`
+
+      .. _timestamp:
+    timestamp
       Time when the publication part content was set as `UNIX time <https://en.wikipedia.org/wiki/Unix_time>`_ (in milliseconds)
     timestampHuman
       Time when the publication part content was set as `ISO 8601 <https://en.wikipedia.org/wiki/ISO_8601>`_ combined date and time
-    _`size`
+
+      .. _size:
+    size
       Number of characters in the content
-    _`empty`
+
+      .. _empty:
+    empty
       ``true``, if the content is empty (size is ``0``); ``false`` otherwise
-    _`usable`
+
+      .. _usable:
+    usable
       ``true``, if the content is long enough (the threshold can be influenced by `Fetching <cli#fetching>`_ parameters), in other words, if the publication part content can be used as input for other applications; ``false`` otherwise
-    _`final`
+
+      .. _final:
+    final
       ``true``, if the content is from a reliable source and is long enough, in other words, if there is no need to try fetching the publication part content from another source; ``false`` otherwise
-  _`pmcid`
+
+    .. _pmcid:
+  pmcid
     Publication part representing the publication PMCID. Structure same as in pmid_.
-  _`doi`
+
+    .. _doi:
+  doi
     Publication part representing the publication DOI. Structure same as in pmid_.
-  _`title`
+
+    .. _title:
+  title
     Publication part representing the publication title. Structure same as in pmid_.
-  _`keywords`
+
+    .. _keywords:
+  keywords
     Publication part representing publication keywords. Structure same as in pmid_, except content_ is replaced with "list" and size_ is number of elements in "list".
 
     list
       Array of string representing publication keywords
-  _`mesh`
+
+    .. _mesh:
+  mesh
     Publication part representing publication MeSH terms. Structure same as in pmid_, except content_ is replaced with "list" and size_ is number of elements in "list".
 
     list
@@ -209,7 +273,9 @@ _`publications`
         ``true``, if the term is a major topic of the article
       uniqueId
         MeSH Unique Identifier
-  _`efo`
+
+    .. _efo:
+  efo
     Publication part representing publication EFO terms. Structure same as in pmid_, except content_ is replaced with "list" and size_ is number of elements in "list".
 
     list
@@ -225,11 +291,17 @@ _`publications`
         Database name (e.g., ``efo``, ``GO``)
       dbIds
         Array of strings representing term IDs in the database
-  _`go`
+
+    .. _go:
+  go
     Publication part representing publication GO terms. Structure same as in efo_.
-  _`abstract`
+
+    .. _abstract:
+  abstract
     Publication part representing the publication abstract. Structure same as in pmid_.
-  _`fulltext`
+
+    .. _fulltext:
+  fulltext
     Publication part representing the publication fulltext. Structure same as in pmid_.
 
 If ``--plain`` is specified, then metadata is omitted from the output (everything from fetchTime_ to totallyFinal_) and the value corresponding to `publication part <fetcher#publication-parts>`_ keys (pmid_ to fulltext_) will be the value of content_ (for pmid_, pmcid_, doi_, title_, abstract_, fulltext_) or the value of "list" (for keywords_, mesh_, efo_, go_) as specified above for each corresponding part.
@@ -241,7 +313,9 @@ Content of webpages
 
 A webpage represents a general web page from where relevant content has been extracted, along with some metadata. If the web page is about a software tool, then the software license and programming language can be stored separately, if found (this feature has been added to support `EDAMmap <https://github.com/edamontology/edammap>`_).
 
-_`webpages`
+  .. _webpages:
+
+webpages
   Array of webpages
 
   fetchTime
@@ -252,25 +326,43 @@ _`webpages`
     Same as retryCounter_ of publications
   fetchException
     Same as fetchException_ of publications
-  _`startUrl`
+
+    .. _startUrl:
+  startUrl
     URL given as webpage identifier, same as listed by webpageUrls_
-  _`finalUrl`
+
+    .. _finalUrl:
+  finalUrl
     Final URL after potential redirections
-  _`contentType`
+
+    .. _contentType:
+  contentType
     `HTTP Content-Type <https://en.wikipedia.org/wiki/Media_type>`_ header
-  _`statusCode`
+
+    .. _statusCode:
+  statusCode
     `HTTP status code <https://en.wikipedia.org/wiki/List_of_HTTP_status_codes>`_
-  _`contentTime`
+
+    .. _contentTime:
+  contentTime
     Time when current webpage content was last set as `UNIX time <https://en.wikipedia.org/wiki/Unix_time>`_ (in milliseconds)
   contentTimeHuman
     Time when current webpage content was last set as `ISO 8601 <https://en.wikipedia.org/wiki/ISO_8601>`_ combined date and time
-  _`license`
+
+    .. _license:
+  license
     Software license of the tool the webpage is about (empty if not found or missing corresponding `scraping rule <scraping>`_)
-  _`language`
+
+    .. _language:
+  language
     Programming language of the tool the webpage is about (empty if not found or missing corresponding `scraping rule <scraping>`_)
-  _`titleLength`
+
+    .. _titleLength:
+  titleLength
     Number of characters in the `webpage title`_
-  _`contentLength`
+
+    .. _contentLength:
+  contentLength
     Number of characters in the `webpage content`_
 
     .. _`webpage title`:
@@ -288,7 +380,9 @@ _`webpages`
     .. _webpage-final:
   final
     ``true``, if the `combined title and content`_ is long enough (at least `webpageMinLength <cli#webpageminlength>`_ characters); ``false`` otherwise
-  _`broken`
+
+    .. _broken:
+  broken
     ``true``, if the webpage with the given URL could not be fetched (based on the values of statusCode_ and finalUrl_); ``false`` otherwise
 
     .. _`webpage content`:
@@ -304,7 +398,9 @@ Content of docs
 
 Like `Content of webpages`_, except it allows for a separate store for documentation web pages.
 
-_`docs`
+  .. _docs:
+
+docs
   Array of docs
 
   Structure is same as in webpages_
@@ -332,7 +428,7 @@ Each log line will consist of the following: the data and time, log level, log m
 Analysing logs
 ==============
 
-Log level ERROR is set to erroneous conditions which mostly occur on the side of the PubFetcher user (like problems in provided input), so searching for "ERROR" in log files can potentially help in finding problems that can be fixed by the user. Some problems might be caused by issues in the used `resources <fetcher#resources>`_, like `Europe PMC <fetcher#europe-pmc>`_ and PubMed, and some reported problems are not problems at all, like failing to find a `publication part <fetcher#publication-parts>`_ which is actually supposed to be missing, but these messages will usually have the log level WARN.
+Log level ERROR is set to erroneous conditions which mostly occur on the side of the PubFetcher user (like problems in provided input), so searching for "ERROR" in log files can potentially help in finding problems that can be fixed by the user. Some problems might be caused by issues in the used `resources <fetcher#resources>`_, like `Europe PMC <fetcher#europe-pmc>`_ and PubMed, and some reported problems are not problems at all, like failing to find a `publication part <fetcher#publication-parts>`_ which is actually supposed to be missing, but these messages will usually have the log level WARN. One example of WARN level messages that can indicate inconsistencies in used resource are the messages beginning with "Old ID".
 
 Some examples of issues found by analysing logs:
 

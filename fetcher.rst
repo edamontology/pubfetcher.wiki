@@ -246,25 +246,45 @@ Publication parts
 
 The publication parts are as follows:
 
-_`pmid`
+  .. _pmid:
+
+pmid
   The PubMed ID of the publication. Only articles available in PubMed can have this. Only a valid PMID can be set to the part. The `pmid structure <output#pmid>`_.
-_`pmcid`
+
+  .. _pmcid:
+pmcid
   The PubMed Central ID of the publication. Only articles available in PMC can have this. Only a valid PMCID can be set to the part. The `pmcid structure <output#pmcid>`_.
-_`doi`
+
+  .. _doi:
+doi
   The Digital Object Identifier of the publication. Only a valid DOI can be set to the part. The DOI will be normalised in the process, i.e. any valid prefix (e.g. "https://doi.org/", "doi:") is removed and letters from the 7-bit ASCII set are converted to uppercase. The `doi structure <output#doi>`_.
-_`title`
+
+  .. _title:
+title
   The title of the publication.  The `title structure <output#title>`_.
-_`keywords`
+
+  .. _keywords:
+keywords
   Author-assigned keywords of the publication. Often missing or not found. Empty and duplicate keywords are removed. The `keywords structure <output#keywords>`_.
-_`mesh`
+
+  .. _mesh:
+mesh
   `Medical Subject Headings <https://www.nlm.nih.gov/mesh/>`_ terms of the publication. Assigned to articles in PubMed (with some delay after publication). The `mesh structure <output#mesh>`_.
-_`efo`
+
+  .. _efo:
+efo
   `Experimental factor ontology <https://www.ebi.ac.uk/efo/>`_ terms of the publication. Text-mined by the `Europe PMC <https://europepmc.org/>`_ project from the full text of the article. The `efo structure <output#efo>`_.
-_`go`
+
+  .. _go:
+go
   `Gene ontology <http://www.geneontology.org/>`_ terms of the publication. Text-mined by the `Europe PMC <https://europepmc.org/>`_ project from the full text of the article. The `go structure <output#go>`_.
-_`theAbstract`
+
+  .. _theAbstract:
+theAbstract
   The abstract of the publication. The part is called "theAbstract" instead of just "abstract", because "abstract" is a reserved keyword in the Java programming language. The `abstract structure <output#abstract>`_.
-_`fulltext`
+
+  .. _fulltext:
+fulltext
   The full text of the publication. The part includes the title and abstract of the publication in the beginning of the content string. All the main content of the article's full text is included, from introduction to conclusions. Captions of figures and tables and descriptions of supplementary materials are also included. From back matter, the glossary, notes and misc sections are usually included. But acknowledgments, appendices, biographies, footnotes, copyrights and, most importantly, references are excluded, whenever possible. If fulltext is obtained from a PDF, then everything is included. In the future, it could be useful to include all these parts of full text, like references, but in a structured way. The `fulltext structure <output#fulltext>`_.
 
 **************************
