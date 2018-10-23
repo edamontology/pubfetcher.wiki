@@ -310,7 +310,7 @@ Parameter                 Parameter args            Description
 ``-fetch-exception``                                Only keep `publications <output#publications>`_, `webpages <output#webpages>`_ and `docs <output#docs>`_ with a `fetchException <output#fetchexception>`_
 ``-not-fetch-exception``                            Only keep `publications <output#publications>`_, `webpages <output#webpages>`_ and `docs <output#docs>`_ without a `fetchException <output#fetchexception>`_
 ``-empty``                                          Only keep `empty publication <output#publication-empty>`_\ s, `empty webpage <output#webpage-empty>`_\ s and empty docs
-``-not-empty``                                      Only keep non-`empty publication <output#publication-empty>`_\ s, non-`empty webpages <output#webpage-empty>`_\ s and non-empty docs
+``-not-empty``                                      Only keep non-`empty publication <output#publication-empty>`_\ s, non-`empty webpage <output#webpage-empty>`_\ s and non-empty docs
 ``-usable``                                         Only keep `usable publication <output#publication-usable>`_\ s, `usable webpage <output#webpage-usable>`_\ s and usable docs
 ``-not-usable``                                     Only keep non-`usable publication <output#publication-usable>`_\ s, non-`usable webpage <output#webpage-usable>`_\ s and non-usable docs
 ``-final``                                          Only keep `final publication <output#publication-final>`_\ s, `final webpage <output#webpage-final>`_\ s and final docs
