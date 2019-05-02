@@ -48,7 +48,7 @@ _`keywordsMinSize`             ``2``      ``0``  Minimum size of a `usable <outp
 _`minedTermsMinSize`           ``1``      ``0``  Minimum size of a `usable <output#usable>`_ `publication <output#content-of-publications>`_ `EFO <fetcher#efo>`_/`GO <fetcher#go>`_ terms list
 _`abstractMinLength`           ``200``    ``0``  Minimum length of a `usable <output#usable>`_ `publication <output#content-of-publications>`_ `abstract <fetcher#theabstract>`_
 _`fulltextMinLength`           ``2000``   ``0``  Minimum length of a `usable <output#usable>`_ `publication <output#content-of-publications>`_ `fulltext <fetcher#fulltext>`_
-_`webpageMinLength`            ``50``     ``0``  Minimum length of a `final webpage <output#webpage-final>`_ `combined title and content <output#combined-title-and-content>`_
+_`webpageMinLength`            ``50``     ``0``  Minimum length of a `usable webpage <output#webpage-usable>`_ `combined title and content <output#combined-title-and-content>`_
 _`webpageMinLengthJavascript`  ``200``    ``0``  If the length of a whole web page content fetched without JavaScript is below the specified limit and no `scraping rules <scraping>`_ are found for the corresponding URL, then refetching using JavaScript support will be attempted
 _`timeout`                     ``15000``  ``0``  Connect and read timeout of connections, in milliseconds
 =============================  =========  =====  ===========

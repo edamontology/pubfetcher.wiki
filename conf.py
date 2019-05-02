@@ -20,7 +20,7 @@
 # -- Project information -----------------------------------------------------
 
 project = 'PubFetcher'
-copyright = '2018, Erik Jaaniso'
+copyright = '2018-2019, Erik Jaaniso'
 author = 'Erik Jaaniso'
 
 # The short X.Y version
