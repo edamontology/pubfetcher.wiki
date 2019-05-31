@@ -49,7 +49,7 @@ If none of the regular expressions have a match with the URL, then no rules coul
 
 Different publishers might use a common platform, for example HighWire. In such cases the different keys "regex" for matching article web pages of these different publishers might point to a common "site" with rules for that common platform.
 
-The ``--scrape-site`` command of the `CLI <cli#scrape-rules>`_ can be used to test which "site" name is found from loaded configuration files for the supplied URL.
+The ``-scrape-site`` command of the `CLI <cli#scrape-rules>`_ can be used to test which "site" name is found from loaded configuration files for the supplied URL.
 
 site
 ----
@@ -97,7 +97,7 @@ pdf_dst
 pdf_a
   Selector string to extract all full text PDF links on the current page. All elements (usually ``<a>``) found using the selector are extracted and the value of their ``href`` attribute added to `Links <fetcher#links>`_, if the value of ``href`` is a valid URL. The type (from `Publication types <fetcher#publication-types>`_) of the link will be the corresponding PDF type of the current type (e.g., type "pdf_doi" corresponds to type "doi"). If possible, the "pdf_a" selector should probably be preferred over "pdf_src" and "pdf_dst", as sometimes the PDF file can be missing or inaccessible and then the "pdf_a" selector will correctly fail to add any links, but "pdf_src" and "pdf_dst" will add a manually constructed, but non-existing link to `Links <fetcher#links>`_.
 
-The ``--scrape-selector`` command of the `CLI <cli#scrape-rules>`_ can be used to test which selector string from loaded configuration files will be in effect for the supplied URL and "ScrapeSiteKey".
+The ``-scrape-selector`` command of the `CLI <cli#scrape-rules>`_ can be used to test which selector string from loaded configuration files will be in effect for the supplied URL and "ScrapeSiteKey".
 
 javascript
 ----------
@@ -106,7 +106,7 @@ As mentioned in `Getting a HTML document <fetcher#getting-a-html-document>`_, ei
 
 The section is made up of a list of regular expression. If the current URL has a match with any of the regexes, then HtmlUnit and JavaScript support is used for fetching the corresponding site, otherwise jsoup (without JavaScript support) is used. The current URL in this case is either the first URL resolved from `DOI resource <fetcher#doi-resource>`_ (there might be additional redirection while fetching the site) or the URL of a link from `Links <fetcher#links>`_ (again, this URL might change during fetching, so a different regex might be needed to apply scraping rules to the site at the final URL).
 
-The ``--scrape-javascript`` command of the `CLI <cli#scrape-rules>`_ can be used to test if JavaScript will be enabled for the supplied URL.
+The ``-scrape-javascript`` command of the `CLI <cli#scrape-rules>`_ can be used to test if JavaScript will be enabled for the supplied URL.
 
 Webpages YAML
 =============
@@ -132,7 +132,7 @@ license
 language
   Selector string for `language <output#language>`_. Only the first element found using the selector is extracted.
 
-The ``--scrape-webpage`` command of the `CLI <cli#scrape-rules>`_ can be used to print the rules that would be used for the supplied URL.
+The ``-scrape-webpage`` command of the `CLI <cli#scrape-rules>`_ can be used to print the rules that would be used for the supplied URL.
 
 ****************
 Testing of rules
@@ -150,39 +150,39 @@ Possible fields for publications are the following: length of publication parts 
 
 The progress of running tests of a CSV is logged. If all tests pass, then the very last log message will be "OK". Otherwise, the last message will be the number of mismatches, i.e. number of times an actual value was not equal to the value in the corresponding field of a test. The concrete failed tests can be found by searching for "ERROR" level messages in the log.
 
-Tests can be run using PubFetcher-CLI by supplying a parameter specified in the following table. In addition to the ``--test`` parameters there are ``--print`` parameters that will fetch the publication or webpage and output it to stdout in plain text and with metadata. This enables seeing the exact content that will be used for testing the entry. Publications are filled using only the specified resource (e.g., usage of the `Meta <fetcher#meta>`_ resource is also disabled). Additionally, `visitedSites <output#visitedsites>`_ will be filled manually by the ``--test`` and ``--print`` methods with all links found from the one specified resource (when applicable).
+Tests can be run using PubFetcher-CLI by supplying a parameter specified in the following table. In addition to the ``-test`` parameters there are ``-print`` parameters that will fetch the publication or webpage and output it to stdout in plain text and with metadata. This enables seeing the exact content that will be used for testing the entry. Publications are filled using only the specified resource (e.g., usage of the `Meta <fetcher#meta>`_ resource is also disabled). Additionally, `visitedSites <output#visitedsites>`_ will be filled manually by the ``-test`` and ``-print`` methods with all links found from the one specified resource (when applicable).
 
-===========================  ==============  ===========
-Parameter                    Parameter args  Description
-===========================  ==============  ===========
-``--print-europepmc-xml``    *<pmcid>*       Fetch the publication with the given PMCID from the `Europe PMC fulltext <fetcher#europe-pmc-fulltext>`_ resource and output it to stdout
-``--test-europepmc-xml``                     Run all tests for the `Europe PMC fulltext <fetcher#europe-pmc-fulltext>`_ resource (from `europepmc-xml.csv <../blob/master/core/src/main/resources/test/europepmc-xml.csv>`_)
-``--print-europepmc-html``   *<pmcid>*       Fetch the publication with the given PMCID from the Europe PMC HTML resource and output it to stdout
-``--test-europepmc-html``                    Run all tests for the Europe PMC HTML resource (from `europepmc-html.csv <../blob/master/core/src/main/resources/test/europepmc-html.csv>`_)
-``--print-pmc-xml``          *<pmcid>*       Fetch the publication with the given PMCID from the `PubMed Central <fetcher#pubmed-central>`_ resource and output it to stdout
-``--test-pmc-xml``                           Run all tests for the `PubMed Central <fetcher#pubmed-central>`_ resource (from `pmc-xml.csv <../blob/master/core/src/main/resources/test/pmc-xml.csv>`_)
-``--print-pmc-html``         *<pmcid>*       Fetch the publication with the given PMCID from the PubMed Central HTML resource and output it to stdout
-``--test-pmc-html``                          Run all tests for the PubMed Central HTML resource (from `pmc-html.csv <../blob/master/core/src/main/resources/test/pmc-html.csv>`_)
-``--print-pubmed-xml``       *<pmid>*        Fetch the publication with the given PMID from the `PubMed XML <fetcher#pubmed-xml>`_ resource and output it to stdout
-``--test-pubmed-xml``                        Run all tests for the `PubMed XML <fetcher#pubmed-xml>`_ resource (from `pubmed-xml.csv <../blob/master/core/src/main/resources/test/pubmed-xml.csv>`_)
-``--print-pubmed-html``      *<pmid>*        Fetch the publication with the given PMID from the `PubMed HTML <fetcher#pubmed-html>`_ resource and output it to stdout
-``--test-pubmed-html``                       Run all tests for the `PubMed HTML <fetcher#pubmed-html>`_ resource (from `pubmed-html.csv <../blob/master/core/src/main/resources/test/pubmed-html.csv>`_)
-``--print-europepmc``        *<pmid>*        Fetch the publication with the given PMID from the `Europe PMC <fetcher#europe-pmc>`_ resource and output it to stdout
-``--test-europepmc``                         Run all tests for the `Europe PMC <fetcher#europe-pmc>`_ resource (from `europepmc.csv <../blob/master/core/src/main/resources/test/europepmc.csv>`_)
-``--print-europepmc-mined``  *<pmid>*        Fetch the publication with the given PMID from the `Europe PMC mined <fetcher#europe-pmc-mined>`_ resource and output it to stdout
-``--test-europepmc-mined``                   Run all tests for the `Europe PMC mined <fetcher#europe-pmc-mined>`_ resource (from `europepmc-mined.csv <../blob/master/core/src/main/resources/test/europepmc-mined.csv>`_)
-``--print-oadoi``            *<doi>*         Fetch the publication with the given DOI from the `Unpaywall <fetcher#unpaywall>`_ resource and output it to stdout
-``--test-oadoi``                             Run all tests for the `Unpaywall <fetcher#unpaywall>`_ resource (from `oadoi.csv <../blob/master/core/src/main/resources/test/oadoi.csv>`_)
-``--print-site``             *<url>*         Fetch the publication from the given article web page URL (which can be a DOI link) and output it to stdout. Fetching happens like described in the `DOI resource <fetcher#doi-resource>`_ using the built-in rules in `journals.yaml <../blob/master/core/src/main/resources/scrape/journals.yaml>`_ and custom rules specified using `journalsYaml <cli#journalsyaml>`_.
-``--test-site``                              Run all tests written for the built-in rules `journals.yaml <../blob/master/core/src/main/resources/scrape/journals.yaml>`_ (from `journals.csv <../blob/master/core/src/main/resources/scrape/journals.csv>`_)
-``--test-site-regex``        *<regex>*       From all tests written for the built-in rules `journals.yaml <../blob/master/core/src/main/resources/scrape/journals.yaml>`_ (from `journals.csv <../blob/master/core/src/main/resources/scrape/journals.csv>`_), run only those whose site URL has a match with the given regular expression
-``--print-webpage``          *<url>*         Fetch the webpage from the given URL, using the built-in rules in `webpages.yaml <../blob/master/core/src/main/resources/scrape/webpages.yaml>`_ and custom rules specified using `webpagesYaml <cli#webpagesyaml>`_, and output it to stdout
-``--test-webpage``                           Run all tests written for the built-in rules `webpages.yaml <../blob/master/core/src/main/resources/scrape/webpages.yaml>`_ (from `webpages.csv <../blob/master/core/src/main/resources/scrape/webpages.csv>`_)
-``--test-webpage-regex``     *<regex>*       From all tests written for the built-in rules `webpages.yaml <../blob/master/core/src/main/resources/scrape/webpages.yaml>`_ (from `webpages.csv <../blob/master/core/src/main/resources/scrape/webpages.csv>`_), run only those whose URL has a match with the given regular expression
-===========================  ==============  ===========
+==========================  ==============  ===========
+Parameter                   Parameter args  Description
+==========================  ==============  ===========
+``-print-europepmc-xml``    *<pmcid>*       Fetch the publication with the given PMCID from the `Europe PMC fulltext <fetcher#europe-pmc-fulltext>`_ resource and output it to stdout
+``-test-europepmc-xml``                     Run all tests for the `Europe PMC fulltext <fetcher#europe-pmc-fulltext>`_ resource (from `europepmc-xml.csv <../blob/master/core/src/main/resources/test/europepmc-xml.csv>`_)
+``-print-europepmc-html``   *<pmcid>*       Fetch the publication with the given PMCID from the Europe PMC HTML resource and output it to stdout
+``-test-europepmc-html``                    Run all tests for the Europe PMC HTML resource (from `europepmc-html.csv <../blob/master/core/src/main/resources/test/europepmc-html.csv>`_)
+``-print-pmc-xml``          *<pmcid>*       Fetch the publication with the given PMCID from the `PubMed Central <fetcher#pubmed-central>`_ resource and output it to stdout
+``-test-pmc-xml``                           Run all tests for the `PubMed Central <fetcher#pubmed-central>`_ resource (from `pmc-xml.csv <../blob/master/core/src/main/resources/test/pmc-xml.csv>`_)
+``-print-pmc-html``         *<pmcid>*       Fetch the publication with the given PMCID from the PubMed Central HTML resource and output it to stdout
+``-test-pmc-html``                          Run all tests for the PubMed Central HTML resource (from `pmc-html.csv <../blob/master/core/src/main/resources/test/pmc-html.csv>`_)
+``-print-pubmed-xml``       *<pmid>*        Fetch the publication with the given PMID from the `PubMed XML <fetcher#pubmed-xml>`_ resource and output it to stdout
+``-test-pubmed-xml``                        Run all tests for the `PubMed XML <fetcher#pubmed-xml>`_ resource (from `pubmed-xml.csv <../blob/master/core/src/main/resources/test/pubmed-xml.csv>`_)
+``-print-pubmed-html``      *<pmid>*        Fetch the publication with the given PMID from the `PubMed HTML <fetcher#pubmed-html>`_ resource and output it to stdout
+``-test-pubmed-html``                       Run all tests for the `PubMed HTML <fetcher#pubmed-html>`_ resource (from `pubmed-html.csv <../blob/master/core/src/main/resources/test/pubmed-html.csv>`_)
+``-print-europepmc``        *<pmid>*        Fetch the publication with the given PMID from the `Europe PMC <fetcher#europe-pmc>`_ resource and output it to stdout
+``-test-europepmc``                         Run all tests for the `Europe PMC <fetcher#europe-pmc>`_ resource (from `europepmc.csv <../blob/master/core/src/main/resources/test/europepmc.csv>`_)
+``-print-europepmc-mined``  *<pmid>*        Fetch the publication with the given PMID from the `Europe PMC mined <fetcher#europe-pmc-mined>`_ resource and output it to stdout
+``-test-europepmc-mined``                   Run all tests for the `Europe PMC mined <fetcher#europe-pmc-mined>`_ resource (from `europepmc-mined.csv <../blob/master/core/src/main/resources/test/europepmc-mined.csv>`_)
+``-print-oadoi``            *<doi>*         Fetch the publication with the given DOI from the `Unpaywall <fetcher#unpaywall>`_ resource and output it to stdout
+``-test-oadoi``                             Run all tests for the `Unpaywall <fetcher#unpaywall>`_ resource (from `oadoi.csv <../blob/master/core/src/main/resources/test/oadoi.csv>`_)
+``-print-site``             *<url>*         Fetch the publication from the given article web page URL (which can be a DOI link) and output it to stdout. Fetching happens like described in the `DOI resource <fetcher#doi-resource>`_ using the built-in rules in `journals.yaml <../blob/master/core/src/main/resources/scrape/journals.yaml>`_ and custom rules specified using `journalsYaml <cli#journalsyaml>`_.
+``-test-site``                              Run all tests written for the built-in rules `journals.yaml <../blob/master/core/src/main/resources/scrape/journals.yaml>`_ (from `journals.csv <../blob/master/core/src/main/resources/scrape/journals.csv>`_)
+``-test-site-regex``        *<regex>*       From all tests written for the built-in rules `journals.yaml <../blob/master/core/src/main/resources/scrape/journals.yaml>`_ (from `journals.csv <../blob/master/core/src/main/resources/scrape/journals.csv>`_), run only those whose site URL has a match with the given regular expression
+``-print-webpage``          *<url>*         Fetch the webpage from the given URL, using the built-in rules in `webpages.yaml <../blob/master/core/src/main/resources/scrape/webpages.yaml>`_ and custom rules specified using `webpagesYaml <cli#webpagesyaml>`_, and output it to stdout
+``-test-webpage``                           Run all tests written for the built-in rules `webpages.yaml <../blob/master/core/src/main/resources/scrape/webpages.yaml>`_ (from `webpages.csv <../blob/master/core/src/main/resources/scrape/webpages.csv>`_)
+``-test-webpage-regex``     *<regex>*       From all tests written for the built-in rules `webpages.yaml <../blob/master/core/src/main/resources/scrape/webpages.yaml>`_ (from `webpages.csv <../blob/master/core/src/main/resources/scrape/webpages.csv>`_), run only those whose URL has a match with the given regular expression
+==========================  ==============  ===========
 
-If ``--fetch-part`` or ``--not-fetch-part`` are specified then only the selected `publication parts <fetcher#publication-parts>`_ are filled and printed using the ``--print`` methods or tested using the ``--test`` methods. Publication fields like `correspAuthor <output#correspauthor>`_ are always included in the printout or testing. The printing and testing operations are also affected by the `Fetching <output#fetching>`_ parameters. If one of the ``--test`` methods is used, then the ``--log`` parameter should also be used to specify a log file which can later be checked for testing results.
+If ``--fetch-part`` or ``--not-fetch-part`` are specified then only the selected `publication parts <fetcher#publication-parts>`_ are filled and printed using the ``-print`` methods or tested using the ``-test`` methods. Publication fields like `correspAuthor <output#correspauthor>`_ are always included in the printout or testing. The printing and testing operations are also affected by the `Fetching <output#fetching>`_ parameters. If one of the ``-test`` methods is used, then the ``--log`` parameter should also be used to specify a log file which can later be checked for testing results.
 
-If any larger fetching of content is planned and tests have not been run recently, then tests should be repeated (especially ``--test-site`` and ``--test-webpage``) to find outdated rules that need updating. If testing in a different network environment then some tests might fail because of different access rights to journal content.
+If any larger fetching of content is planned and tests have not been run recently, then tests should be repeated (especially ``-test-site`` and ``-test-webpage``) to find outdated rules that need updating. If testing in a different network environment then some tests might fail because of different access rights to journal content.
 
-For testing the effect of custom selectors, the ``--fetch-webpage-selector`` operation can be used to specify the desired selectors on the command line. This operation ignores all rules loaded from YAML configuration files.
+For testing the effect of custom selectors, the ``-fetch-webpage-selector`` operation can be used to specify the desired selectors on the command line. This operation ignores all rules loaded from YAML configuration files.

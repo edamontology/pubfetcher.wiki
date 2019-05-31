@@ -72,83 +72,83 @@ _`webpagesYaml`    YAML file containing custom `webpages scrape rules <scraping#
 Simple one-off operations
 *************************
 
-Some simple operations (represented by the parameters with two dashes (``--``) below), that mostly should by the sole parameter supplied to PubFetcher, when used.
+Some simple operations (represented by the parameters with one dash (``-``) below), that mostly should by the sole parameter supplied to PubFetcher, when used.
 
 Database
 ========
 
 A collection of one-off database operations on a single `database <output#database>`_ file.
 
-=================================  =================  ===========
-Parameter                          Parameter args     Description
-=================================  =================  ===========
-``--db-init``                      *<database file>*  Create an empty database file. This is the only way to make new databases.
-``--db-commit``                    *<database file>*  Commit all pending changes by merging all WAL files to the main database file. This has only an effect if WAL files are present beside the database file after an abrupt termination of the program, as normally committing is done in code where required.
-``--db-compact``                   *<database file>*  Compaction reclaims space by removing deprecated records (left over after database updates)
-``--db-publications-size``         *<database file>*  Output the number of `publications <output#publications>`_ stored in the database to stdout
-``--db-webpages-size``             *<database file>*  Output the number of `webpages <output#webpages>`_ stored in the database to stdout
-``--db-docs-size``                 *<database file>*  Output the number of `docs <output#docs>`_ stored in the database to stdout
-``--db-publications-map``          *<database file>*  Output all `PMID <output#id-pmid>`_ to primary ID, `PMCID <output#id-pmcid>`_ to primary ID and `DOI <output#id-doi>`_ to primary ID mapping pairs stored in the database to stdout
-``--db-publications-map-reverse``  *<database file>*  Output all mappings from primary ID to the triple [`PMID <output#id-pmid>`_, `PMCID <output#id-pmcid>`_, `DOI <output#id-doi>`_] stored in the database to stdout
-=================================  =================  ===========
+================================  =================  ===========
+Parameter                         Parameter args     Description
+================================  =================  ===========
+``-db-init``                      *<database file>*  Create an empty database file. This is the only way to make new databases.
+``-db-commit``                    *<database file>*  Commit all pending changes by merging all WAL files to the main database file. This has only an effect if WAL files are present beside the database file after an abrupt termination of the program, as normally committing is done in code where required.
+``-db-compact``                   *<database file>*  Compaction reclaims space by removing deprecated records (left over after database updates)
+``-db-publications-size``         *<database file>*  Output the number of `publications <output#publications>`_ stored in the database to stdout
+``-db-webpages-size``             *<database file>*  Output the number of `webpages <output#webpages>`_ stored in the database to stdout
+``-db-docs-size``                 *<database file>*  Output the number of `docs <output#docs>`_ stored in the database to stdout
+``-db-publications-map``          *<database file>*  Output all `PMID <output#id-pmid>`_ to primary ID, `PMCID <output#id-pmcid>`_ to primary ID and `DOI <output#id-doi>`_ to primary ID mapping pairs stored in the database to stdout
+``-db-publications-map-reverse``  *<database file>*  Output all mappings from primary ID to the triple [`PMID <output#id-pmid>`_, `PMCID <output#id-pmcid>`_, `DOI <output#id-doi>`_] stored in the database to stdout
+================================  =================  ===========
 
 Print a web page
 ================
 
-Methods for fetching and outputting a web page. Affected by timeout_ and userAgent_ parameters, ``--fetch-webpage-selector`` also by webpageMinLength_ and webpageMinLengthJavascript_.
+Methods for fetching and outputting a web page. Affected by timeout_ and userAgent_ parameters, ``-fetch-webpage-selector`` also by webpageMinLength_ and webpageMinLengthJavascript_.
 
-===============================  ================================================================  ===========
-Parameter                        Parameter args                                                    Description
-===============================  ================================================================  ===========
-``--fetch-document``             *<url>*                                                           Fetch a web page (without JavaScript support, i.e. using jsoup) and output its raw HTML to stdout
-``--fetch-document-javascript``  *<url>*                                                           Fetch a web page (with JavaScript support, i.e. using HtmlUnit) and output its raw HTML to stdout
-``--fetch-webpage-selector``     *<url> <title selector> <content selector> <javascript support>*  Fetch a `webpage <output#content-of-webpages>`_ and output it to stdout in the format specified by the `Output modifiers`_ ``--plain`` and ``--format``. Works also for PDF files. *Title* and *content* args are CSS selectors as supported by jsoup. If the *title selector* is an empty string, then the `page title <output#webpage-title>`_ will be the text content of the document's ``<title>`` element. If the *content selector* is an empty string, then `content <output#webpage-content>`_ will be the whole text content parsed from the HTML/XML. If javascript arg is ``true``, then fetching will be done using JavaScript support (HtmlUnit), if ``false``, then without JavaScript (jsoup). If javascript arg is empty, then fetching will be done without JavaScript and if the text length of the returned document is less than webpageMinLengthJavascript_ or if a ``<noscript>`` tag is found in it, a second fetch will happen with JavaScript support.
-===============================  ================================================================  ===========
+==============================  ================================================================  ===========
+Parameter                       Parameter args                                                    Description
+==============================  ================================================================  ===========
+``-fetch-document``             *<url>*                                                           Fetch a web page (without JavaScript support, i.e. using jsoup) and output its raw HTML to stdout
+``-fetch-document-javascript``  *<url>*                                                           Fetch a web page (with JavaScript support, i.e. using HtmlUnit) and output its raw HTML to stdout
+``-fetch-webpage-selector``     *<url> <title selector> <content selector> <javascript support>*  Fetch a `webpage <output#content-of-webpages>`_ and output it to stdout in the format specified by the `Output modifiers`_ ``--plain`` and ``--format``. Works also for PDF files. *Title* and *content* args are CSS selectors as supported by jsoup. If the *title selector* is an empty string, then the `page title <output#webpage-title>`_ will be the text content of the document's ``<title>`` element. If the *content selector* is an empty string, then `content <output#webpage-content>`_ will be the whole text content parsed from the HTML/XML. If javascript arg is ``true``, then fetching will be done using JavaScript support (HtmlUnit), if ``false``, then without JavaScript (jsoup). If javascript arg is empty, then fetching will be done without JavaScript and if the text length of the returned document is less than webpageMinLengthJavascript_ or if a ``<noscript>`` tag is found in it, a second fetch will happen with JavaScript support.
+==============================  ================================================================  ===========
 
 Scrape rules
 ============
 
 Print requested parts of currently effective `scraping rules <scraping>`_ loaded from default or custom scrape rules `YAML files <scraping#rules-in-yaml>`_.
 
-=======================  =======================  ===========
-Parameter                Parameter args           Description
-=======================  =======================  ===========
-``--scrape-site``        *<url>*                  Output found journal site name for the given URL to stdout (or ``null`` if not found or URL invalid)
-``--scrape-selector``    *<url> <ScrapeSiteKey>*  Output the CSS selector used for extracting the `publication part <fetcher#publication-parts>`_ represented by `ScrapeSiteKey <scraping#scrapesitekey>`_ from the given URL
-``--scrape-javascript``  *<url>*                  Output ``true`` or ``false`` depending on whether JavaScript will be used or not for fetching the given publication URL
-``--scrape-webpage``     *<url>*                  Output all CSS selectors used for extracting webpage content and metadata from the given URL (or ``null`` if not found or URL invalid)
-=======================  =======================  ===========
+======================  =======================  ===========
+Parameter               Parameter args           Description
+======================  =======================  ===========
+``-scrape-site``        *<url>*                  Output found journal site name for the given URL to stdout (or ``null`` if not found or URL invalid)
+``-scrape-selector``    *<url> <ScrapeSiteKey>*  Output the CSS selector used for extracting the `publication part <fetcher#publication-parts>`_ represented by `ScrapeSiteKey <scraping#scrapesitekey>`_ from the given URL
+``-scrape-javascript``  *<url>*                  Output ``true`` or ``false`` depending on whether JavaScript will be used or not for fetching the given publication URL
+``-scrape-webpage``     *<url>*                  Output all CSS selectors used for extracting webpage content and metadata from the given URL (or ``null`` if not found or URL invalid)
+======================  =======================  ===========
 
 Publication IDs
 ===============
 
 Simple operations on `publication IDs <output#ids-of-publications>`_, with result output to stdout.
 
-============================  ==============  ===========
-Parameter                     Parameter args  Description
-============================  ==============  ===========
-``--is-pmid``                 *<string>*      Output ``true`` or ``false`` depending on whether the given string is a valid `PMID <output#id-pmid>`_ or not
-``--is-pmcid``                *<string>*      Output ``true`` or ``false`` depending on whether the given string is a valid `PMCID <output#id-pmcid>`_ or not
-``--extract-pmcid``           *<pmcid>*       Remove the prefix "PMC" from a `PMCID <output#id-pmcid>`_ and output the rest. Output an empty string if the given string is not a valid PMCID.
-``--is-doi``                  *<string>*      Output ``true`` or ``false`` depending on whether the given string is a valid `DOI <output#id-doi>`_ or not
-``--normalise-doi``           *<doi>*         Remove any valid prefix (e.g. "https://doi.org/", "doi:") from a `DOI <output#id-doi>`_ and output the rest, converting letters from the 7-bit ASCII set to uppercase. The validity of the input DOI is not checked.
-``--extract-doi-registrant``  *<doi>*         Output the registrant ID of a `DOI <output#id-doi>`_ (the substring after "10." and before "/"). Output an empty string if the given string is not a valid DOI.
-============================  ==============  ===========
+===========================  ==============  ===========
+Parameter                    Parameter args  Description
+===========================  ==============  ===========
+``-is-pmid``                 *<string>*      Output ``true`` or ``false`` depending on whether the given string is a valid `PMID <output#id-pmid>`_ or not
+``-is-pmcid``                *<string>*      Output ``true`` or ``false`` depending on whether the given string is a valid `PMCID <output#id-pmcid>`_ or not
+``-extract-pmcid``           *<pmcid>*       Remove the prefix "PMC" from a `PMCID <output#id-pmcid>`_ and output the rest. Output an empty string if the given string is not a valid PMCID.
+``-is-doi``                  *<string>*      Output ``true`` or ``false`` depending on whether the given string is a valid `DOI <output#id-doi>`_ or not
+``-normalise-doi``           *<doi>*         Remove any valid prefix (e.g. "https://doi.org/", "doi:") from a `DOI <output#id-doi>`_ and output the rest, converting letters from the 7-bit ASCII set to uppercase. The validity of the input DOI is not checked.
+``-extract-doi-registrant``  *<doi>*         Output the registrant ID of a `DOI <output#id-doi>`_ (the substring after "10." and before "/"). Output an empty string if the given string is not a valid DOI.
+===========================  ==============  ===========
 
 Miscellaneous
 =============
 
 Methods to test the escaping of HTML entities as done by PubFetcher (necessary when outputting raw input to HTML format) and test the validity of `publication IDs <output#ids-of-publications>`_ and `webpage URLs <output#urls-of-webpages>`_.
 
-===========================  ======================  ===========
-Parameter                    Parameter args          Description
-===========================  ======================  ===========
-``--escape-html``            *<string>*              Output the result of escaping necessary characters in the given string such that it can safely by used as text in a HTML document (without the string interacting with the document's markup)
-``--escape-html-attribute``  *<string>*              Output the result of escaping necessary characters in the given string such that it can safely by used as an HTML attribute value (without the string interacting with the document's markup)
-``--check-publication-id``   *<string>*              Given one publication ID, output it in publication IDs form (``<pmid>\t<pmcid>\t<doi>``) if it is a valid `PMID <output#id-pmid>`_, `PMCID <output#id-pmcid>`_ or `DOI <output#id-doi>`_, or throw an exception if it is an invalid publication ID
-``--check-publication-ids``  *<pmid> <pmcid> <doi>*  Given a `PMID <output#id-pmid>`_, a `PMCID <output#id-pmcid>`_ and a `DOI <output#id-doi>`_, output them in publication IDs form (``<pmid>\t<pmcid>\t<doi>``) if given IDs are a valid PMID, PMCID and DOI, or throw an exception if at least one is invalid
-``--check-url``              *<string>*              Given a webpage ID (i.e. a URL), output the parsed URL, or throw an exception if it is an invalid URL
-===========================  ======================  ===========
+==========================  ======================  ===========
+Parameter                   Parameter args          Description
+==========================  ======================  ===========
+``-escape-html``            *<string>*              Output the result of escaping necessary characters in the given string such that it can safely by used as text in a HTML document (without the string interacting with the document's markup)
+``-escape-html-attribute``  *<string>*              Output the result of escaping necessary characters in the given string such that it can safely by used as an HTML attribute value (without the string interacting with the document's markup)
+``-check-publication-id``   *<string>*              Given one publication ID, output it in publication IDs form (``<pmid>\t<pmcid>\t<doi>``) if it is a valid `PMID <output#id-pmid>`_, `PMCID <output#id-pmcid>`_ or `DOI <output#id-doi>`_, or throw an exception if it is an invalid publication ID
+``-check-publication-ids``  *<pmid> <pmcid> <doi>*  Given a `PMID <output#id-pmid>`_, a `PMCID <output#id-pmcid>`_ and a `DOI <output#id-doi>`_, output them in publication IDs form (``<pmid>\t<pmcid>\t<doi>``) if given IDs are a valid PMID, PMCID and DOI, or throw an exception if at least one is invalid
+``-check-url``              *<string>*              Given a webpage ID (i.e. a URL), output the parsed URL, or throw an exception if it is an invalid URL
+==========================  ======================  ===========
 
 .. _pipeline:
 
@@ -156,7 +156,7 @@ Parameter                    Parameter args          Description
 Pipeline of operations
 **********************
 
-**A simple pipeline that allows for more complex querying, fetching and outputting of** `publications <output#publications>`_ **,** `webpages <output#webpages>`_ **and** `docs <output#docs>`_ **: first IDs of interest are specified/loaded and filtered, then corresponding content fetched/loaded and filtered, and last it is possible to output or store the results.** Component operations of the pipeline are specified as command-line parameters with one dash (``-``). In addition, there are some parameters modifying some aspect of the pipeline, these will still have two dashes (``--``). The Fetching_ and `Fetching private`_ parameters will also have an effect (on fetching and determining the finality of content).
+**A simple pipeline that allows for more complex querying, fetching and outputting of** `publications <output#publications>`_ **,** `webpages <output#webpages>`_ **and** `docs <output#docs>`_ **: first IDs of interest are specified/loaded and filtered, then corresponding content fetched/loaded and filtered, and last it is possible to output or store the results.** Component operations of the pipeline are specified as command-line parameters with one dash (``-``). In addition, there are some parameters modifying some aspect of the pipeline, these will have two dashes (``--``). The Fetching_ and `Fetching private`_ parameters will also have an effect (on fetching and determining the finality of content).
 
 Add IDs
 =======
@@ -592,7 +592,7 @@ Parameter       Parameter args              Default   Description
 Test
 ****
 
-Operations for testing built-in and configurable scraping rules (e.g., ``--print-europepmc-xml`` and ``--test-europepmc-xml``; ``--print-site`` and ``--test-site``) are described in the `Scraping rules <scraping>`_ section.
+Operations for testing built-in and configurable scraping rules (e.g., ``-print-europepmc-xml`` and ``-test-europepmc-xml``; ``-print-site`` and ``-test-site``) are described in the `Scraping rules <scraping>`_ section.
 
 ********
 Examples
@@ -648,7 +648,7 @@ Next, we'll see how content can be fetched/loaded and how `database <output#data
 
 .. code:: bash
 
-  $ java -jar pubfetcher-cli-<version>.jar --db-init database.db
+  $ java -jar pubfetcher-cli-<version>.jar -db-init database.db
 
 * This creates a new empty `database <output#database>`_ file called ``database.db``.
 
@@ -683,7 +683,7 @@ Next, we'll see how content can be fetched/loaded and how `database <output#data
 
 .. code:: bash
 
-  $ java -jar pubfetcher-cli-<version>.jar --db-init new.db
+  $ java -jar pubfetcher-cli-<version>.jar -db-init new.db
 
   $ java -jar pubfetcher-cli-<version>.jar -pub-file pub.txt \
   -db-fetch new.db --threads 16 -usable -count
@@ -783,7 +783,7 @@ As a special case of the ability to only fetch some `publication part <fetcher#p
 
 .. code:: bash
 
-  $ java -jar pubfetcher-cli-<version>.jar --db-init newpub.db
+  $ java -jar pubfetcher-cli-<version>.jar -db-init newpub.db
 
   $ java -jar pubfetcher-cli-<version>.jar -pub-file pub.txt \
   -db-fetch-end newpub.db --threads 16 --fetch-part pmid pmcid doi
@@ -854,7 +854,7 @@ Operations that are done on the final list of entries. If multiple such operatio
 
 .. code:: bash
 
-  $ java -jar pubfetcher-cli-<version>.jar --db-init oapub.db
+  $ java -jar pubfetcher-cli-<version>.jar -db-init oapub.db
 
   $ java -jar pubfetcher-cli-<version>.jar -pub-db database.db \
   -db database.db -oa -put oapub.db
@@ -958,7 +958,7 @@ The syntax of regular expressions is as defined in Java, see documentation of th
 
 The `ISO-8601 <https://en.wikipedia.org/wiki/ISO_8601>`_ times must be specified like "2018-08-31T13:37:51Z" or "2018-08-31T13:37:51.123Z".
 
-All `publication <output#content-of-publications>`_ `DOI <output#id-doi>`_\ s are normalised, this effect can be tested with the ``--normalise-doi`` method.
+All `publication <output#content-of-publications>`_ `DOI <output#id-doi>`_\ s are normalised, this effect can be tested with the ``-normalise-doi`` method.
 
 `Webpages <output#webpages>`_ and `docs <output#docs>`_ have the same structure, equivalent methods and common `scraping rules <scraping>`_, they just provide separate stores for saving general web pages and documentation web pages respectively.
 
@@ -990,13 +990,13 @@ Some advanced filtering might not be possible, because some command-line switche
 
 .. code:: bash
 
-  $ java -jar pubfetcher-cli-<version>.jar --db-init pub_keywords.db
+  $ java -jar pubfetcher-cli-<version>.jar -db-init pub_keywords.db
 
   $ java -jar pubfetcher-cli-<version>.jar -pub-db database.db \
   -db database.db -part-size-more 2 -part-size-more-part keywords \
   -put pub_keywords.db
 
-  $ java -jar pubfetcher-cli-<version>.jar --db-init pub_abstract.db
+  $ java -jar pubfetcher-cli-<version>.jar -db-init pub_abstract.db
 
   $ java -jar pubfetcher-cli-<version>.jar -pub-db database.db \
   -db database.db -part-size-more 999 -part-size-more-part theAbstract \

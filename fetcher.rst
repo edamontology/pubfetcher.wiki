@@ -35,7 +35,7 @@ IOException
 Exception
   Some other checked exception has occurred, set `fetchException <output#fetchexception>`_ to ``true``.
 
-The HTML document fetching method can be tested with the `CLI commands <cli#print-a-web-page>`_ ``--fetch-document`` or ``--fetch-document-javascript`` (but without publications, webpages, docs and PDF support).
+The HTML document fetching method can be tested with the `CLI commands <cli#print-a-web-page>`_ ``-fetch-document`` or ``-fetch-document-javascript`` (but without publications, webpages, docs and PDF support).
 
 Getting a PDF document
 ======================
@@ -51,7 +51,7 @@ The fetched HTML is parsed to a jsoup `Document <https://jsoup.org/apidocs/org/j
 
 Then, parts of the document can be selected to fill the corresponding fields of `publications <output#publications>`_, `webpages <output#webpages>`_ and `docs <output#docs>`_ using the jsoup CSS-like element `Selector <https://jsoup.org/apidocs/org/jsoup/select/Selector.html>`_. This is explained in more detail in the `Scraping rules <scraping>`_ section.
 
-Testing fetching of HTML (and PDF) documents and selecting from them can be done with the `CLI operation <cli#print-a-web-page>`_ ``--fetch-webpage-selector``.
+Testing fetching of HTML (and PDF) documents and selecting from them can be done with the `CLI operation <cli#print-a-web-page>`_ ``-fetch-webpage-selector``.
 
 Multithreaded fetching
 ======================
@@ -291,7 +291,7 @@ fulltext
 Fetching webpages and docs
 **************************
 
-A `webpage <output#content-of-webpages>`_ or `doc <output#content-of-docs>`_ is also got using the method described in `Getting a HTML document`_ (or `Getting a PDF document`_ if the webpage or doc URL turns out to be a link to a PDF file). Webpage and doc fields that can be filled from the fetched content using `scraping rules <scraping>`_ are the `webpage title <output#webpage-title>`_, the `webpage content <output#webpage-content>`_, `license <output#license>`_ and `language <output#language>`_. Other fields are filled with metadata during the fetching process, the whole structure can be seen in `webpages <output#webpages>`_ section of the output documentation. If no `scraping rules <scraping>`_ are present for the webpage or doc then the `webpage content <output#webpage-content>`_ will be the entire string parsed from the fetched HTML and the `webpage title <output#webpage-title>`_ will be the content inside the ``<title>`` tag. Whether the webpage or doc is fetched with JavaScript support or not can also be influenced with `scraping rules <scraping>`_. A webpage or doc can also be fetch using rules specified on the command line with the command ``--fetch-webpage-selector`` (see `Print a web page <cli#print-a-web-page>`_).
+A `webpage <output#content-of-webpages>`_ or `doc <output#content-of-docs>`_ is also got using the method described in `Getting a HTML document`_ (or `Getting a PDF document`_ if the webpage or doc URL turns out to be a link to a PDF file). Webpage and doc fields that can be filled from the fetched content using `scraping rules <scraping>`_ are the `webpage title <output#webpage-title>`_, the `webpage content <output#webpage-content>`_, `license <output#license>`_ and `language <output#language>`_. Other fields are filled with metadata during the fetching process, the whole structure can be seen in `webpages <output#webpages>`_ section of the output documentation. If no `scraping rules <scraping>`_ are present for the webpage or doc then the `webpage content <output#webpage-content>`_ will be the entire string parsed from the fetched HTML and the `webpage title <output#webpage-title>`_ will be the content inside the ``<title>`` tag. Whether the webpage or doc is fetched with JavaScript support or not can also be influenced with `scraping rules <scraping>`_. A webpage or doc can also be fetch using rules specified on the command line with the command ``-fetch-webpage-selector`` (see `Print a web page <cli#print-a-web-page>`_).
 
 The same publication can be fetched multiple times, with each fetching potentially adding some missing content to the existing publication. In contrast, a webpage or doc is always fetched from scratch. If the resulting `webpage or doc is final <output#webpage-final>`_ and a corresponding webpage or doc already exists, then this existing entry will be overwritten. An existing webpage or doc will also be overwritten, if the new entry is non-final (but not empty) and the old entry is non-final (and potentially empty) and if both new and old entries are empty.
 
