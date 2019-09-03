@@ -55,14 +55,6 @@ Scraping
 * The entire original web page should also be saved when scraping. Then, the web page would not need re-fetching if some scraping rules are changed or the actual source web page examined at some later date when debugging.
 * The robots.txt should be respected.
 
-*****************************************************
-Bug in `HtmlUnit <http://htmlunit.sourceforge.net/>`_
-*****************************************************
-
-* For some web pages, the HtmlUnit library, which is used when JavaScript is required, will get stuck at 100% CPU usage and eventually result in an OutOfMemoryError. Such example are http://strmix.esr.cri.nz/ and http://dad.fao.org/. Because of the problem, JavaScript support is explicitly turned off for these web pages in webpages.yaml.
-* But more generally, there is no guarantee that any library PubFetcher is using does not get stuck in a similar way. So, investigate if it would be possible to define a hard timeout after which a thread processing an entry is forcibly killed.
-* Also, HtmlUnit is rather slow in its JavaScript execution, maybe there are alternatives?
-
 ****
 Meta
 ****
